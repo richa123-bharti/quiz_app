@@ -1,0 +1,179 @@
+/* Core styles for Quiz Project */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6fb;
+    color: #2d3a4b;
+}
+
+html, body {
+    min-height: 100%;
+}
+
+.navbar-shadow {
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.navbar-nav .nav-link {
+    padding: 0.75rem 1rem;
+    transition: color 0.2s ease;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: #ffeb3b;
+}
+
+.hero-card,
+.login-card,
+.register-card,
+.form-card,
+.upload-card,
+.quiz-card {
+    border-radius: 1rem;
+}
+
+.hero-card {
+    background: linear-gradient(135deg, #4461ee 0%, #2f8bff 100%);
+    color: #ffffff;
+    overflow: hidden;
+}
+
+.hero-card .btn-primary {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #2d3a4b;
+}
+
+.hero-card .btn-primary:hover {
+    background-color: #f0f4ff;
+}
+
+.hero-card p,
+.hero-card .lead {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.card,
+.table-responsive,
+.list-group-item,
+.alert {
+    border-radius: 0.95rem;
+}
+
+.card {
+    border: none;
+}
+
+.card-body {
+    padding: 1.8rem;
+}
+
+.form-control,
+.form-control-file,
+.custom-control-label {
+    border-radius: 0.65rem;
+}
+
+.form-control:focus,
+.custom-control-input:focus ~ .custom-control-label {
+    box-shadow: 0 0 0 0.15rem rgba(70, 123, 255, 0.2);
+}
+
+.btn {
+    border-radius: 0.75rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(70, 123, 255, 0.08);
+}
+
+.table thead th {
+    background-color: #f7f9fc;
+    border-bottom: 0;
+}
+
+.list-group-item.active {
+    background-color: #4461ee;
+    border-color: #4461ee;
+    color: #ffffff;
+}
+
+.progress {
+    border-radius: 0.75rem;
+    overflow: hidden;
+}
+
+.progress-bar {
+    transition: width 0.6s ease;
+}
+
+.quiz-timer {
+    font-size: 0.95rem;
+    padding: 0.65rem 1rem;
+}
+
+.footer {
+    background-color: #ffffff;
+}
+
+.footer a {
+    color: #6c757d;
+    transition: color 0.2s ease;
+}
+
+.footer a:hover {
+    color: #4461ee;
+}
+
+.stat-card {
+    min-height: 10rem;
+}
+
+.stat-card h6 {
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+.category-list .list-group-item {
+    border: none;
+    border-radius: 0.85rem;
+    margin-bottom: 0.75rem;
+}
+
+.quiz-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.quiz-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 40px rgba(0, 0, 0, 0.08);
+}
+
+.question-panel {
+    background-color: #ffffff;
+}
+
+@media (max-width: 767.98px) {
+    .navbar-nav {
+        margin-top: 1rem;
+    }
+    .navbar-text {
+        display: block;
+        margin-top: 0.75rem;
+    }
+    .hero-card .card-body {
+        padding: 2rem 1.25rem;
+    }
+}

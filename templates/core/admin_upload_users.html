@@ -1,0 +1,58 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Upload Users | Quiz Application{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-7">
+        <div class="card shadow-sm border-0 upload-card">
+            <div class="card-body p-5">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <h2 class="font-weight-bold mb-2">Upload Users via CSV</h2>
+                        <p class="text-muted mb-0">CSV format: <code>username,email,password</code>. Each row creates one user.</p>
+                    </div>
+                </div>
+                <form method="post" enctype="multipart/form-data" novalidate>
+                    {% csrf_token %}
+                    <div class="form-group">
+                        {{ form.csv_file.label_tag }}
+                        {{ form.csv_file }}
+                        {% for error in form.csv_file.errors %}
+                            <div class="text-danger mt-1">{{ error }}</div>
+                        {% endfor %}
+                        {% if form.non_field_errors %}
+                            {% for error in form.non_field_errors %}
+                                <div class="text-danger mt-1">{{ error }}</div>
+                            {% endfor %}
+                        {% endif %}
+                        {% if form.csv_file.help_text %}
+                            <small class="form-text text-muted">{{ form.csv_file.help_text }}</small>
+                        {% endif %}
+                    </div>
+                    <div class="d-flex flex-column flex-sm-row align-items-center">
+                        <button type="submit" class="btn btn-primary mr-sm-3 mb-2 mb-sm-0">Upload Users</button>
+                        <a href="{% url 'admin_users' %}" class="btn btn-outline-secondary">Back to Users</a>
+                    </div>
+                </form>
+
+                {% if created_count %}
+                    <div class="alert alert-success mt-4 mb-0">
+                        Successfully created {{ created_count }} user(s).
+                    </div>
+                {% endif %}
+                {% if errors %}
+                    <div class="alert alert-warning mt-4">
+                        <h6 class="mb-2">Upload issues</h6>
+                        <ul class="mb-0">
+                            {% for error in errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

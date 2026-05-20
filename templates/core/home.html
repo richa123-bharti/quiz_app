@@ -1,0 +1,47 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Home | Quiz Application{% endblock %}
+
+{% block content %}
+<div class="hero-card card shadow-sm border-0 mb-5">
+    <div class="card-body text-center py-5 px-4">
+        <h1 class="display-4 font-weight-bold">Welcome to Quiz Project</h1>
+        <p class="lead text-secondary">A modern Django quiz platform with responsive workflows, progress tracking, and admin controls.</p>
+        <div class="d-flex flex-column flex-sm-row justify-content-center mt-4">
+            <a class="btn btn-primary btn-lg mx-1 mb-2" href="{% url 'categories' %}" role="button">Browse Categories</a>
+            {% if user.is_authenticated %}
+                <a class="btn btn-outline-primary btn-lg mx-1 mb-2" href="{% url 'my_attempts' %}" role="button">My Attempts</a>
+            {% else %}
+                <a class="btn btn-outline-primary btn-lg mx-1 mb-2" href="{% url 'login' %}" role="button">Login to Start</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-3">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+                <h5 class="card-title">Organized Learning</h5>
+                <p class="card-text text-muted">Browse quizzes grouped by categories and choose your next topic with confidence.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+                <h5 class="card-title">Track Progress</h5>
+                <p class="card-text text-muted">Review quiz history, compare performance, and improve results over time.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+                <h5 class="card-title">Admin Controls</h5>
+                <p class="card-text text-muted">Admins can manage users, upload CSV batches, and view platform analytics.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
